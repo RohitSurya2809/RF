@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Colors */
+    --color-background: #fafafa; /* gray-50 */
+    --color-foreground: #1f2937; /* gray-800 */
+    --color-border: #e5e7eb; /* gray-200 */
+    --color-input: #ffffff; /* white */
+    --color-ring: #16a34a; /* green-600 */
+    
+    /* Card Colors */
+    --color-card: #ffffff; /* white */
+    --color-card-foreground: #1f2937; /* gray-800 */
+    --color-popover: #ffffff; /* white */
+    --color-popover-foreground: #1f2937; /* gray-800 */
+    
+    /* Muted Colors */
+    --color-muted: #f9fafb; /* gray-50 */
+    --color-muted-foreground: #6b7280; /* gray-500 */
+    
+    /* Primary Colors */
+    --color-primary: #16a34a; /* green-600 */
+    --color-primary-foreground: #ffffff; /* white */
+    
+    /* Secondary Colors */
+    --color-secondary: #22c55e; /* green-500 */
+    --color-secondary-foreground: #ffffff; /* white */
+    
+    /* Accent Colors */
+    --color-accent: #FFD700; /* gold */
+    --color-accent-foreground: #1f2937; /* gray-800 */
+    
+    /* Success Colors */
+    --color-success: #10b981; /* emerald-500 */
+    --color-success-foreground: #ffffff; /* white */
+    
+    /* Warning Colors */
+    --color-warning: #f59e0b; /* amber-500 */
+    --color-warning-foreground: #ffffff; /* white */
+    
+    /* Error/Destructive Colors */
+    --color-error: #ef4444; /* red-500 */
+    --color-error-foreground: #ffffff; /* white */
+    --color-destructive: #ef4444; /* red-500 */
+    --color-destructive-foreground: #ffffff; /* white */
+    
+    /* Glass-morphism Variables */
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    
+    /* Animation Variables */
+    --transition-fast: 150ms ease-out;
+    --transition-normal: 200ms ease-out;
+    --transition-slow: 300ms ease-out;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Glass-morphism utility classes */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  
+  .glass-card {
+    @apply glass rounded-lg;
+  }
+  
+  /* Agricultural-themed shadows */
+  .shadow-agricultural {
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.1), 0 1px 3px rgba(22, 163, 74, 0.08);
+  }
+  
+  .shadow-agricultural-lg {
+    box-shadow: 0 4px 16px rgba(22, 163, 74, 0.15), 0 2px 6px rgba(22, 163, 74, 0.1);
+  }
+  
+  /* Smooth transitions for agricultural UI */
+  .transition-agricultural {
+    transition: all var(--transition-normal);
+  }
+  
+  /* Focus styles for accessibility */
+  .focus-agricultural:focus {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+  
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    .transition-agricultural {
+      transition: none;
+    }
+  }
+}
+
+@layer components {
+  /* Navigation specific styles */
+.nav-item  {
+    @apply relative px-4 py-2 text-sm font-medium hover:text-foreground transition-agricultural rounded-md;
+  }
+.nav-item.active  {
+    @apply text-primary;
+  }
+  
+  .nav-item::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 w-0 h-0.5 bg-primary transition-all duration-200 ease-out;
+    transform: translateX(-50%);
+  }
+  
+  .nav-item.active::after {
+    @apply w-full;
+  }
+  
+  /* Progress indicator styles */
+  .progress-dot {
+    @apply w-2 h-2 rounded-full bg-muted transition-agricultural;
+  }
+  
+  .progress-dot.completed {
+    @apply bg-success;
+  }
+  
+  .progress-dot.active {
+    @apply bg-primary scale-125;
+  }
+  
+  /* Notification badge styles */
+  .notification-badge {
+    @apply absolute -top-1 -right-1 w-5 h-5 bg-error text-error-foreground text-xs font-medium rounded-full flex items-center justify-center;
+    animation: pulse 2s infinite;
+  }
+  
+  /* Language selector styles */
+  .language-flag {
+    @apply w-5 h-5 rounded-sm object-cover;
+  }
+  
+  /* Voice control styles */
+  .voice-toggle {
+    @apply p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-agricultural;
+  }
+.voice-toggle.active  {
+    @apply text-primary;
+  }
+}
+
+@layer utilities {
+  /* Agricultural-specific utilities */
+  .text-agricultural {
+    color: var(--color-primary);
+  }
+  
+  .bg-agricultural {
+    background-color: var(--color-primary);
+  }
+  
+  .border-agricultural {
+    border-color: var(--color-primary);
+  }
+  
+  /* Data visualization utilities */
+  .data-text {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  /* Ranking card utilities */
+  .ranking-card {
+    @apply bg-card border border-border rounded-lg p-4 shadow-agricultural hover:shadow-agricultural-lg transition-agricultural;
+  }
+.ranking-gold  {
+    @apply border-accent;
+  }
+.ranking-silver  {
+    @apply border-muted-foreground;
+  }
+.ranking-bronze  {
+    @apply border-warning;
+  }
+}
